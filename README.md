@@ -14,6 +14,40 @@ npm install react-native-notitoast
 
 Requires `react-native >= 0.72`. Works in Expo Go — no native code.
 
+## Version support
+
+The library has no native code, so the real limits come from the React Native version you use. Minimum = oldest setup that works. Maximum = newest setup the library is developed against.
+
+| Tool / Platform | Minimum (basic support) | Maximum (latest tested) |
+| --- | --- | --- |
+| React | 18.0.0 | 19.3.x |
+| React Native | 0.72.0 | 0.88.1 |
+| Node.js | 18 LTS (16.x works for RN 0.72) | 22.13+ (RN 0.88 requires `^22.13.0 || ^24.3.0 || >=26.0.0`) |
+| npm | 8.x | 10.9+ (bundled with Node 22.13) |
+| nvm (Node Version Manager) | any — e.g. `nvm install 18` | any — `nvm install 22.13.0` or newer |
+| Yarn (optional) | 1.22 | 4.x |
+| Expo SDK (optional) | 48 | latest SDK that ships the RN versions above |
+| TypeScript (optional) | 4.8 | 5.x or newer |
+| JDK | 11 (RN 0.72) | 17 (RN 0.88 Kotlin toolchain) |
+| Gradle | 8.0.1 (RN 0.72) | 9.4.1 |
+| Android Gradle Plugin | 7.4.x | 9.2.1 |
+| Android `minSdkVersion` | 21 | 24 |
+| Android `compileSdkVersion` / `targetSdkVersion` | 33 / 33 | 37 / 36 |
+| Android Studio | Flamingo (2022.2) | latest stable |
+| iOS deployment target | 12.4 | 15.1 |
+| Xcode | 14 | 16.1 or newer |
+| CocoaPods | 1.12 | latest |
+
+Tip: use nvm to switch Node versions per project:
+
+```sh
+nvm install 22.13.0
+nvm use 22.13.0
+node -v && npm -v
+```
+
+> Maximum values are read from React Native 0.88.1 (Gradle, Android Gradle Plugin, SDK levels, iOS target, Xcode, Node). They are set by React Native itself, not by this library. For the exact numbers for your RN version, check the [React Native Upgrade Helper](https://react-native-community.github.io/upgrade-helper/).
+
 ## Setup
 
 ```tsx
