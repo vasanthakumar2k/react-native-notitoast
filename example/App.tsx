@@ -19,6 +19,8 @@ const demos: [string, () => void][] = [
   ['No icon, no bar', () => toast.info('Plain card', 'Just text', { showIcon: false, showAccentBar: false })],
   ['Tinted', () => toast.success('Saved', 'All changes saved', { variant: 'tinted' })],
   ['Filled', () => toast.error('Payment failed', 'Card declined', { variant: 'filled' })],
+  ['Glass', () => toast.success('Saved', 'Frosted glass card', { glassEffect: true })],
+  ['Glass filled', () => toast.error('Payment failed', 'Card declined', { glassEffect: true, variant: 'filled' })],
   ['Custom colors', () => toast.info('Custom', 'Any colors you like', { backgroundColor: '#0F172A', titleColor: '#F8FAFC', messageColor: '#CBD5E1', accentColor: '#A855F7', borderColor: '#1E293B' })],
   ['Progress bar', () => toast.success('Uploading done', 'With countdown bar', { showProgress: true })],
   ['More lines', () => toast.info('A longer title that is allowed to wrap onto a second line', 'This message has no line limit so it keeps going and going and shows every word you pass in without cutting anything off at all.', { titleLines: 2, messageLines: 0 })],

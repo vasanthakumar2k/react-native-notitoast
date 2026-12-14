@@ -1,7 +1,7 @@
 # react-native-notitoast
 
 Neat, **mobile-notification-style** toasts for React Native — success, error, warning and info, with images, app icon, variants and full customization.
-Zero dependencies · TypeScript · Expo & bare RN · light/dark mode · swipe to dismiss · reduce-motion aware · keyboard aware.
+Zero dependencies · TypeScript · Expo & bare RN · light/dark mode · glass effect · swipe to dismiss · reduce-motion aware · keyboard aware.
 
 ![Options reference 1](https://raw.githubusercontent.com/vasanthakumar2k/react-native-notitoast/main/docs/notitoast-reference-1.png)
 ![Options reference 2](https://raw.githubusercontent.com/vasanthakumar2k/react-native-notitoast/main/docs/notitoast-reference-2.png)
@@ -155,6 +155,32 @@ toast.info('Custom', 'Any colors you like', {
 <ToastProvider colors={{ success: '#10B981', info: '#6366F1' }} />
 ```
 
+### Glass effect (new)
+
+![Glass toasts over an orders app screen, light theme](https://raw.githubusercontent.com/vasanthakumar2k/react-native-notitoast/main/docs/notitoast-glass-1.png)
+
+```tsx
+<ToastProvider glassEffect />                           // every toast
+toast.success('Saved', 'Frosted card', { glassEffect: true });   // one toast
+toast.info('Softer', 'Less blur', { glassEffect: true, glassIntensity: 30 });
+```
+
+Works on iOS and Android, for every message type (success, error, warning, info), and follows the light / dark theme. Out of the box it is a frosted card: translucent background, a single flat pane: an even frosted tint with a hairline border, and no shadow or inner layers The package still has **zero dependencies**.
+
+For a real blur of whatever is behind the toast, install one blur library in your app. It is picked up automatically, nothing to configure:
+
+```bash
+npx expo install expo-blur            # Expo (iOS and Android; Android blur needs SDK 51+)
+# or
+npm install @react-native-community/blur   # bare React Native
+```
+
+![Glass toasts over an orders app screen, dark theme](https://raw.githubusercontent.com/vasanthakumar2k/react-native-notitoast/main/docs/notitoast-glass-2.png)
+
+_The images are illustrations of the look, drawn as web mockups, not device screenshots._
+
+`glassIntensity` (0–100, default 60) sets the blur strength when a blur library is present. Use it with the default or `filled` variants; a custom `backgroundColor` / `borderColor` still wins.
+
 ### Reduce motion (new in 2.1)
 
 By default toasts follow the system "Reduce Motion" setting and fade instead of sliding. Force it either way:
@@ -192,6 +218,8 @@ Hook form: `const toast = useToast();`
 | `position` | `'top' \| 'bottom'` | `'top'` |
 | `duration` | ms, `0` = sticky | per type |
 | `showProgress` | `boolean` | `false` |
+| `glassEffect` | `boolean` — frosted-glass card, real blur if `expo-blur` / `@react-native-community/blur` is installed | `false` |
+| `glassIntensity` | `0–100` blur strength | `60` |
 | `reduceMotion` | `boolean` — fade instead of slide | system setting |
 | `showIcon` | `boolean` | `true` |
 | `showTypeBadge` | `boolean` — badge on left image / app icon | `true` |

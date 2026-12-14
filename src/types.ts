@@ -39,6 +39,14 @@ export interface ToastAppearance {
   /** 'default' = plain card, 'tinted' = soft type color, 'filled' = solid type color. */
   variant?: ToastVariant;
   backgroundColor?: string;
+  /**
+   * Frosted-glass card: translucent background, light edge and a soft highlight. If `expo-blur` or
+   * `@react-native-community/blur` is installed in your app, the content behind the toast is blurred as well (iOS and Android).
+   * Default: false.
+   */
+  glassEffect?: boolean;
+  /** Blur strength 0–100 when a blur library is present. Default 60. */
+  glassIntensity?: number;
   borderColor?: string;
   titleColor?: string;
   messageColor?: string;

@@ -16,6 +16,7 @@ import type {
   LayoutChangeEvent,
   PanResponderGestureState,
 } from 'react-native';
+import { GlassLayer, hasRealBlur, withAlpha } from './glass';
 import { defaultDurations, palettes, typeColors, typeGlyphs } from './theme';
 import type { ToastAppearance, ToastConfig, ToastData } from './types';
 
@@ -65,9 +66,31 @@ function ToastItemImpl({
 
   // Colors
   const onFilled = type === 'warning' ? '#111827' : '#FFFFFF';
-  const cardBg = o.backgroundColor ?? (filled ? accent : palette.card);
+  const glass = o.glassEffect ?? false;
+  // One even frosted tint, like a sheet of glass. With a real blur it can be very transparent; without it the tint is
+  // denser so the text stays readable.
+  const blurred = hasRealBlur();
+  const glassBg = filled
+    ? withAlpha(accent, blurred ? 0.55 : 0.85)
+    : scheme === 'dark'
+      ? blurred
+        ? 'rgba(20,22,26,0.28)'
+        : 'rgba(40,44,52,0.78)'
+      : blurred
+        ? 'rgba(255,255,255,0.22)'
+        : 'rgba(255,255,255,0.66)';
+  const cardBg =
+    o.backgroundColor ?? (glass ? glassBg : filled ? accent : palette.card);
+  // Glass gets one hairline border, the same on every edge, so the card stays a single pane.
   const borderColor =
-    o.borderColor ?? (filled ? 'transparent' : palette.border);
+    o.borderColor ??
+    (glass
+      ? scheme === 'dark'
+        ? 'rgba(255,255,255,0.18)'
+        : 'rgba(255,255,255,0.45)'
+      : filled
+        ? 'transparent'
+        : palette.border);
   const titleColor = o.titleColor ?? (filled ? onFilled : palette.title);
   const messageColor = o.messageColor ?? (filled ? onFilled : palette.message);
   const badgeBg = filled ? onFilled : accent;
@@ -303,6 +326,7 @@ function ToastItemImpl({
         style={[
           styles.shadow,
           { backgroundColor: cardBg, borderColor, borderRadius: radius },
+          glass && styles.glassShadow,
           sizeStyle,
           o.style,
         ]}
@@ -315,7 +339,14 @@ function ToastItemImpl({
           accessibilityLiveRegion="polite"
           style={[styles.card, { borderRadius: radius }]}
         >
-          {variant === 'tinted' ? (
+          {glass ? (
+            <GlassLayer
+              scheme={scheme}
+              intensity={o.glassIntensity ?? 60}
+            />
+          ) : null}
+
+          {variant === 'tinted' && !glass ? (
             <View
               pointerEvents="none"
               style={[
@@ -512,6 +543,15 @@ const styles = StyleSheet.create({
         shadowOffset: { width: 0, height: 8 },
       },
       android: { elevation: 8 },
+      default: {},
+    }),
+  },
+  // A shadow shows through a translucent card as a darker inner layer, so glass has none (iOS and Android).
+  glassShadow: {
+    borderWidth: 1,
+    ...Platform.select({
+      ios: { shadowOpacity: 0 },
+      android: { elevation: 0 },
       default: {},
     }),
   },
